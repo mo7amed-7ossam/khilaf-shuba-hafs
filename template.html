@@ -31,7 +31,7 @@ button.main{background:var(--teal);color:#fff;font-weight:600}button.quiet{backg
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .acts{display:flex;align-items:center;gap:6px}.menu{position:relative}.menu summary{list-style:none;min-height:44px;min-width:44px;display:grid;place-items:center;border-radius:14px;cursor:pointer;color:var(--mute);font-size:22px;line-height:1}.menu summary::-webkit-details-marker{display:none}
 .menu div{position:absolute;inset-inline-end:0;top:54px;background:#fff;border-radius:18px;padding:8px;width:280px;box-shadow:0 12px 40px #0b4a4b33}.menu button{display:block;width:100%;text-align:start;background:none;color:var(--deep);white-space:normal;line-height:1.4;padding-block:10px}.menu small{display:block;color:var(--mute);font-size:13px}
-#state{color:var(--mute);font-size:14px;white-space:nowrap;padding-inline:8px}#state.bad{background:var(--rose);color:#fff;padding:8px 14px;border-radius:14px;white-space:normal}
+#state{color:var(--mute);font-size:14px;white-space:nowrap;padding-inline:8px}body:not(.net) .menu .on{display:none}#state.bad{background:var(--rose);color:#fff;padding:8px 14px;border-radius:14px;white-space:normal}
 section{margin:30px 0 46px;scroll-margin-top:76px}
 /* the surah's name between two ruled lines, as a mushaf heads a surah */
 .frame{display:flex;align-items:center;gap:16px;padding-inline:4px}.frame::before,.frame::after{content:"";flex:1;height:5px;border-block:1px solid var(--gold);opacity:.55}
@@ -76,7 +76,7 @@ dialog p{margin:0 0 14px;color:var(--mute);text-align:center}.end{display:flex;g
 @media screen and (max-width:820px),screen and (pointer:coarse) and (max-height:500px){
  body{padding-bottom:104px}.w{padding-inline:12px}
  header{padding-block:18px 6px}h1{font-size:clamp(25px,7.6vw,38px)}.how{font-size:15px}.who{flex-wrap:nowrap;gap:8px;margin-top:10px}.who label{flex:1;padding-inline:14px 4px;gap:6px;font-size:14px}.who input{width:100%;font-size:16px}
- nav{top:6px}nav .w>div.bar{padding:4px}.one .bar{background:none!important;box-shadow:none!important;padding:0!important}#chips.one{display:none}#chips button{min-height:44px}#state:not(.bad){display:none}#state.bad{flex:1}
+ nav{top:6px}nav .w>div.bar{padding:4px}.one .bar{background:none!important;box-shadow:none!important;padding:0!important}#chips.one{display:none}#chips button{min-height:44px}body:not(.net) #state:not(.bad){display:none}#state{font-size:13px;padding-inline:4px 8px}.one #state{flex:1;text-align:center}#state.bad{flex:1}
  .acts{position:fixed;inset-inline:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fffffff5;box-shadow:0 -6px 24px #0b4a4b1f;border-radius:22px 22px 0 0;z-index:3}.acts button{min-height:52px;padding-inline:14px}#more{display:block;flex:1.4}#addS,#pdf{flex:1}.acts summary{min-height:52px}.menu div{top:auto;bottom:62px}
  #more{background:var(--teal);color:#fff}.acts #pdf{background:var(--mint);color:var(--deep)}
  body.on .acts{display:none}body.on nav{position:static}
@@ -111,19 +111,25 @@ dialog p{margin:0 0 14px;color:var(--mute);text-align:center}.end{display:flex;g
 <p class="how" id="how">اكتب رقم الآية، اختار الكلمة، وعدّلها لرواية شعبة</p>
 <div class="who"><label>الشيخ <input id="sheikh" autocomplete="off" placeholder="اسم الشيخ"></label><label>الطالب <input id="student" autocomplete="off" placeholder="اكتب اسمك"></label></div></div></header>
 <nav aria-label="السور والتنزيل"><div class="w"><div class="bar"><div id="chips"></div><span id="state" role="status"></span><div class="acts"><button id="more">+ آية جديدة</button><button id="addS">+ سورة</button><button id="pdf" class="main">نزّل PDF</button>
-<details class="menu"><summary aria-label="خيارات تانية">⋯</summary><div><button id="save">احفظ نسخة احتياطية<small>ملف تنقله لجهاز تاني أو تشيله عندك</small></button><button id="load">رجّع نسخة احتياطية<small>بتيجي مكان الجدول الحالي</small></button></div></details></div>
+<details class="menu"><summary aria-label="خيارات تانية">⋯</summary><div><button id="now" class="on">احفظ أونلاين دلوقتي<small>أو سيبه، بيترفع لوحده كل كام دقيقة</small></button><button id="copy" class="on">انسخ اللينك بتاعك<small>تفتح بيه الجدول من أي جهاز</small></button><button id="save">احفظ نسخة احتياطية<small>ملف تنقله لجهاز تاني أو تشيله عندك</small></button><button id="load">رجّع نسخة احتياطية<small>بتيجي مكان الجدول الحالي</small></button></div></details></div>
 <input id="file" type="file" accept=".json,application/json" hidden></div></div></nav>
 <main id="list" class="w"></main>
-<footer class="w">الجدول محفوظ على الجهاز والمتصفح ده بس. كلمات الآيات برواية حفص من <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a>.</footer>
+<footer class="w"><span id="where">الجدول محفوظ على الجهاز والمتصفح ده بس.</span> كلمات الآيات برواية حفص من <a href="https://tanzil.net" target="_blank" rel="noopener">مشروع تنزيل</a>.</footer>
 <div id="dock" hidden><div class="panel"><div class="top"><p id="hint" role="status"></p><div class="tabs" id="tabs"><button type="button" id="tW">كلمات الآية</button><button type="button" id="tM">التشكيل</button><button type="button" id="tK">كيبورد</button></div><button type="button" class="quiet" id="del" aria-label="امسح حرف أو علامة" title="امسح حرف أو علامة">⌫</button><button type="button" class="quiet" id="shut">تم</button></div><div id="words" role="group" aria-label="كلمات الآية"></div><div id="pal" role="toolbar" aria-label="رموز المصحف"></div></div></div>
 <div id="toast" role="status" hidden><span></span><button>تراجع</button></div>
 <dialog id="dS" aria-labelledby="tS"><form method="dialog"><h3 id="tS">اختار السورة</h3><input id="find" type="search" autocomplete="off" placeholder="اسم السورة أو رقمها" aria-label="دوّر على سورة"><div class="opts" id="surahs" tabindex="-1"></div><div class="end"><button value="">إلغاء</button></div></form></dialog>
 <dialog id="dP" aria-labelledby="tP"><form method="dialog"><h3 id="tP">تنزيل PDF</h3><div class="opts" id="which"></div><p id="tell"></p><div class="end"><button class="main" id="go">كمّل للتنزيل</button><button value="" type="submit">إلغاء</button></div></form></dialog>
+<dialog id="dC" aria-labelledby="tC"><form method="dialog"><h3 id="tC">الجدول اتعدّل من جهاز تاني</h3><p>النسخة الأونلاين اتحفظت <span id="when"></span>، ومختلفة عن اللي على الجهاز ده. تكمّل على أنهي واحدة؟</p><div class="end"><button class="main" id="theirs">نسخة الأونلاين</button><button id="mine">نسخة الجهاز ده</button></div></form></dialog>
 <script id="hafs" type="application/octet-stream">@@HAFS@@</script>
 <script>{
 const S='الفاتحة البقرة آل_عمران النساء المائدة الأنعام الأعراف الأنفال التوبة يونس هود يوسف الرعد إبراهيم الحجر النحل الإسراء الكهف مريم طه الأنبياء الحج المؤمنون النور الفرقان الشعراء النمل القصص العنكبوت الروم لقمان السجدة الأحزاب سبأ فاطر يس الصافات ص الزمر غافر فصلت الشورى الزخرف الدخان الجاثية الأحقاف محمد الفتح الحجرات ق الذاريات الطور النجم القمر الرحمن الواقعة الحديد المجادلة الحشر الممتحنة الصف الجمعة المنافقون التغابن الطلاق التحريم الملك القلم الحاقة المعارج نوح الجن المزمل المدثر القيامة الإنسان المرسلات النبأ النازعات عبس التكوير الانفطار المطففين الانشقاق البروج الطارق الأعلى الغاشية الفجر البلد الشمس الليل الضحى الشرح التين العلق القدر البينة الزلزلة العاديات القارعة التكاثر العصر الهمزة الفيل قريش الماعون الكوثر الكافرون النصر المسد الإخلاص الفلق الناس'.split(' ').map(x=>x.replace('_',' '));
-const COL=['رقم الآية','رواية شعبة','رواية حفص','توضيح الخلاف عند شعبة','ملاحظات'],PH=['؟','الكلمة عند شعبة','الكلمة عند حفص','إيه اللي بيختلف؟','حاجة تفكّرك بالكلمة'],KEY='khilaf-shuba-hafs',$=i=>document.getElementById(i),TITLE=document.title;
+const COL=['رقم الآية','رواية شعبة','رواية حفص','توضيح الخلاف عند شعبة','ملاحظات'],PH=['؟','الكلمة عند شعبة','الكلمة عند حفص','إيه اللي بيختلف؟','حاجة تفكّرك بالكلمة'],PLAIN='khilaf-shuba-hafs',$=i=>document.getElementById(i),TITLE=document.title;
 const PAL=[['\u064E','فتحة'],['\u064F','ضمة'],['\u0650','كسرة'],['\u0651','شدة'],['\u06E1','سكون'],['\u06DF','ألف لا تُنطق'],['\u064B','تنوين فتح'],['\u064C','تنوين ضم'],['\u064D','تنوين كسر'],['\u08F0','فتح متتابع'],['\u08F1','ضم متتابع'],['\u08F2','كسر متتابع'],['\u0670','ألف خنجرية'],['\u0671','همزة وصل'],['\u0653','مدة'],['\u0654','همزة فوق'],['\u0655','همزة تحت'],['\u06E5','واو صغيرة'],['\u06E6','ياء صغيرة'],['\u06E7','ياء فوق'],['\u06E8','نون صغيرة'],['\u06E2','ميم إقلاب'],['\u06ED','ميم تحت'],['\u06EA','إمالة'],['\u06EB','إشمام'],['\u06EC','تسهيل'],['\u06DC','سين صغيرة'],['\u0640','تطويل']];
+// a private link (#k=…) names the online copy; the browser never sends what is after # in the address, and the last link opened is remembered
+const link=()=>(location.hash.match(/^#k=([\w-]{22})$/)||[])[1],ID=location.protocol=='file:'?'':link()||(()=>{try{return localStorage.getItem(PLAIN+':link')||''}catch{return ''}})();
+const KEY=PLAIN+(ID?':'+ID.slice(0,8):'');
+if(ID){try{localStorage.setItem(PLAIN+':link',ID)}catch{}history.replaceState(null,'','#k='+ID);document.body.classList.add('net')}
+addEventListener('hashchange',()=>{if(link()&&link()!=ID)location.reload()});
 // Mushaf sites write the successive tanween as tanween + small meem on the other side; this font would show it as iqlab, so use the real characters
 const tanween=t=>t.replace(/\u064B\u06ED/g,'\u08F0').replace(/\u064C\u06ED/g,'\u08F1').replace(/\u064D\u06E2/g,'\u08F2').replace(/\uFEFF/g,'');
 const NEW=()=>['','','','',''],blank=()=>({sheikh:'',student:'',surahs:[{n:2,rows:[NEW()]}]});
@@ -132,14 +138,58 @@ const clean=d=>{ // whatever is read back must have the expected shape
   const s=d.surahs.filter(x=>x&&S[x.n-1]&&Array.isArray(x.rows)).map(x=>({n:+x.n,rows:x.rows.filter(Array.isArray).map(r=>COL.map((_,i)=>String(r[i]??'')))}));
   return{sheikh:String(d.sheikh??''),student:String(d.student??''),surahs:s.sort((a,b)=>a.n-b.n)};
 };
-const read=()=>{try{return clean(JSON.parse(localStorage.getItem(KEY)))}catch{return null}};
+const read=(k=KEY)=>{try{return clean(JSON.parse(localStorage.getItem(k)))}catch{return null}};
 const TOUCH=matchMedia('(pointer:coarse)').matches,IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;document.body.classList.toggle('touch',TOUCH);
-let D=read()||blank(),undo=null,timer,cur=null,Q=null;
+const was=read(),full=d=>d&&(d.sheikh+d.student+d.surahs.map(s=>s.rows.join('')).join('')).replace(/,/g,'').trim()?d:null,before=!was&&ID?full(read(PLAIN)):null;   // written here before the link was opened
+let D=was||before||blank(),undo=null,timer,cur=null,Q=null;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},btn=(c,x,f)=>{const b=el('button',c,x);b.type='button';b.onclick=f;return b};
 const used=r=>r.some(x=>x.trim()),num=t=>+t.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim()||0,count=s=>s.rows.filter(used).length;
 function store(){
-  let ok=true;try{localStorage.setItem(KEY,JSON.stringify(D))}catch{ok=false}
-  $('state').textContent=ok?'محفوظ ✓':'المتصفح ده مش بيحفظ. خد نسخة احتياطية قبل ما تقفل';$('state').className=ok?'':'bad';document.querySelectorAll('section').forEach(e=>e.order());chips();
+  let ok=true;const j=JSON.stringify(D);try{if(ID&&localStorage.getItem(KEY)!=j&&(was||before||JSON.stringify(blank())!=j))changed();localStorage.setItem(KEY,j)}catch{ok=false}
+  $('state').textContent=ok?'محفوظ ✓':'المتصفح ده مش بيحفظ. خد نسخة احتياطية قبل ما تقفل';$('state').className=ok?'':'bad';if(ok&&ID)show();document.querySelectorAll('section').forEach(e=>e.order());chips();
+}
+/* online copy: every change is kept here at once and goes up every few minutes and on leaving the page.
+   shortcut: the free storage allows 2,000 writes a month and then stops for 30 days, hence the waits; shorten them on a paid plan */
+const net=()=>{let m;try{m=JSON.parse(localStorage.getItem(KEY+':net'))}catch{}return{rev:0,dirty:false,last:0,day:'',n:0,...m}},setNet=x=>{try{localStorage.setItem(KEY+':net',JSON.stringify({...net(),...x}))}catch{}};
+let up=null,busy=false,note='';
+const today=()=>new Date().toDateString(),many=()=>{const m=net();return m.day==today()&&m.n>=40},same=d=>JSON.stringify(clean(d))==JSON.stringify(D);
+function show(t){if(t!=null)note=t;const m=net();$('state').textContent=note||(m.dirty?'محفوظ هنا، لسه هيترفع':m.rev?'محفوظ أونلاين ✓':'محفوظ ✓');$('state').className=note&&note!=WAIT?'bad':''}
+const WAIT='مستني النت',LATER=()=>{clearTimeout(up);up=setTimeout(()=>{up=null;push()},Math.max(2e4,net().last+(many()?9e5:18e4)-Date.now()))};
+function changed(){setNet({dirty:true});if(!up)LATER()}
+async function call(method,body,leaving){
+  const r=await fetch('api/table',{method,headers:{'x-table':ID,...(body&&{'content-type':'application/json'})},body,cache:'no-store',keepalive:!!leaving&&new Blob([body]).size<6e4});
+  if(r.status==404){show('اللينك ده مش شغال أونلاين. الشغل محفوظ على الجهاز بس');return null}
+  if(!r.ok&&r.status!=409)throw r.status;return{ok:r.ok,...await r.json()}}
+async function push(o={}){
+  if(!ID||busy||!net().dirty)return;busy=true;clearTimeout(up);up=null;
+  const j=JSON.stringify(D),m=net();setNet({last:Date.now(),day:today(),n:m.day==today()?m.n+1:1});
+  try{const a=await call('PUT',JSON.stringify({base:m.rev,keep:o.keep,data:D}),o.leaving);
+    if(a?.ok){const more=JSON.stringify(D)!=j;setNet({rev:a.rev,dirty:more});show('');if(more)LATER()}
+    else if(a)meet(a)}
+  catch{show(WAIT);LATER()}
+  busy=false}
+async function pull(){
+  if(!ID||busy)return;busy=true;let go=false;
+  try{const a=await call('GET');if(a){note='';if(a.rev!=net().rev)go=meet(a);else go=net().dirty;show()}}catch{show(WAIT)}
+  busy=false;if(go&&!up)LATER()}
+/* the online copy is not the one this device started from */
+function meet(a){
+  if(!a.rev){setNet({rev:0,dirty:true});return true}
+  if(same(a.data)){setNet({rev:a.rev,dirty:false});show('');return}
+  const typing=document.activeElement?.matches('input,[contenteditable]');
+  if(!net().dirty){if(!typing)take(a);return}
+  if(!full(D)&&!net().rev)return take(a);   // nothing written here yet
+  if($('dC').open)return;
+  $('when').textContent=new Date(a.at).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'});document.activeElement?.blur();
+  $('theirs').onclick=()=>{undo=JSON.stringify(D);take(a);toast('اتفتحت نسخة الأونلاين',true)};
+  $('mine').onclick=()=>{setNet({rev:a.rev,dirty:true});push({keep:true})};$('dC').showModal()}
+function take(a){const d=clean(a.data);if(!d)return;const y=scrollY;D=d;try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}setNet({rev:a.rev,dirty:false});show('');draw();store();scrollTo({top:y,behavior:'instant'})}
+if(ID){
+  $('where').textContent='الجدول محفوظ على جهازك وأونلاين في اللينك ده، واللي معاه اللينك يقدر يفتحه ويعدّل فيه.';
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(Date.now()-net().last>(many()?9e5:3e4))push({leaving:true})}else pull()});
+  addEventListener('online',()=>net().dirty?push():pull());
+  $('now').onclick=async()=>{if(net().dirty)await push();else await pull();if(!note&&!net().dirty)toast('كله محفوظ أونلاين')};
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('اللينك اتنسخ. ابعته لنفسك وخليه معاك')}catch{toast('انسخ اللينك من فوق في المتصفح')}};
 }
 /* the Hafs text, Tanzil's file as it is, gzipped; without it the page works, only with no words to choose */
 (async()=>{try{
@@ -260,5 +310,5 @@ PAL.forEach(([c,n])=>{const b=btn('',null,()=>{if(!cur)return;back();document.ex
 // keep the panel above the phone's keyboard
 const V=window.visualViewport;V&&['resize','scroll'].forEach(k=>V.addEventListener(k,()=>{$('dock').style.bottom=Math.max(0,innerHeight-V.height-V.offsetTop)+'px';place()}));
 addEventListener('storage',e=>{if(e.key==KEY){D=read()||D;draw()}});   // the same page in another tab
-navigator.storage?.persist?.();draw();store();
+navigator.storage?.persist?.();draw();store();if(before)setNet({dirty:true});pull();
 }</script></body></html>

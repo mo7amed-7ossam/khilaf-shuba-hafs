@@ -1,2 +1,6 @@
+.env*
+.vercel
 HANDOFF.md
 backup/
+links.txt
+node_modules/
